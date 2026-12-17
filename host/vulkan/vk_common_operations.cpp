@@ -992,6 +992,7 @@ std::unique_ptr<VkEmulation> VkEmulation::create(VulkanDispatch* gvk,
     // Create instance level dispatch.
     emulation->mIvk = new VulkanDispatch();
     init_vulkan_dispatch_from_instance(gvk, emulation->mInstance, emulation->mIvk);
+    fillMissingInstanceGlobals(gvk, emulation->mIvk);
     fillMissingDispatchAliases(emulation->mIvk);
 
     auto ivk = emulation->mIvk;
@@ -1042,6 +1043,7 @@ std::unique_ptr<VkEmulation> VkEmulation::create(VulkanDispatch* gvk,
             }
 
             init_vulkan_dispatch_from_instance(gvk, emulation->mInstance, emulation->mIvk);
+            fillMissingInstanceGlobals(gvk, emulation->mIvk);
             fillMissingDispatchAliases(emulation->mIvk);
 
             GFXSTREAM_DEBUG("Created Vulkan 1.1 instance on second try.");
