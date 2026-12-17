@@ -28,6 +28,12 @@ bool vkDispatchValid(const VulkanDispatch* vk);
 // to 0 instead, which a guest can trigger at will and which kills the whole process.
 void fillMissingDispatchAliases(VulkanDispatch* vk);
 
+// Copy global Vulkan commands from the global dispatch table into an instance dispatch table when
+// init_vulkan_dispatch_from_instance left them null. Per the Vulkan specification, calling
+// vkGetInstanceProcAddr(non_null_instance, "vkCreateInstance" / "vkEnumerateInstance*") returns
+// null on strict loaders such as Android's /system/lib64/libvulkan.so.
+void fillMissingInstanceGlobals(const VulkanDispatch* gvk, VulkanDispatch* ivk);
+
 }  // namespace vk
 }  // namespace host
 }  // namespace gfxstream

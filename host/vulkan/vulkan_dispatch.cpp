@@ -680,6 +680,25 @@ void fillMissingDispatchAliases(VulkanDispatch* vk) {
 #undef GFXSTREAM_VK_FILL_ALIAS
 }
 
+void fillMissingInstanceGlobals(const VulkanDispatch* gvk, VulkanDispatch* ivk) {
+    if (!gvk || !ivk) return;
+    if (!ivk->vkGetInstanceProcAddr) {
+        ivk->vkGetInstanceProcAddr = gvk->vkGetInstanceProcAddr;
+    }
+    if (!ivk->vkCreateInstance) {
+        ivk->vkCreateInstance = gvk->vkCreateInstance;
+    }
+    if (!ivk->vkEnumerateInstanceExtensionProperties) {
+        ivk->vkEnumerateInstanceExtensionProperties = gvk->vkEnumerateInstanceExtensionProperties;
+    }
+    if (!ivk->vkEnumerateInstanceLayerProperties) {
+        ivk->vkEnumerateInstanceLayerProperties = gvk->vkEnumerateInstanceLayerProperties;
+    }
+    if (!ivk->vkEnumerateInstanceVersion) {
+        ivk->vkEnumerateInstanceVersion = gvk->vkEnumerateInstanceVersion;
+    }
+}
+
 }  // namespace vk
 }  // namespace host
 }  // namespace gfxstream

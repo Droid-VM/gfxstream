@@ -1309,6 +1309,7 @@ class VkDecoderGlobalState::Impl {
         // Box it up
         VkInstance boxed = new_boxed_VkInstance(*pInstance, nullptr);
         init_vulkan_dispatch_from_instance(m_vk, *pInstance, dispatch_VkInstance(boxed));
+        fillMissingInstanceGlobals(m_vk, dispatch_VkInstance(boxed));
         fillMissingDispatchAliases(dispatch_VkInstance(boxed));
         info.boxed = boxed;
 
